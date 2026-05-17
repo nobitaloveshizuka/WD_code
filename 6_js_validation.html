@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Validation</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f0f0; }
+        form { background-color: white; width: 300px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; }
+        h2 { color: blue; text-align: center; }
+        input[type="submit"] { background-color: green; color: white; padding: 5px 15px; border: none; cursor: pointer; }
+        #message { margin-top: 10px; padding: 8px; font-weight: bold; text-align: center; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <h2>Email Validation</h2>
+        Email: <input type="text" id="email" placeholder="Enter your email"><br><br>
+        <input type="submit" value="Submit">
+        <div id="message"></div>
+    </form>
+
+    <script>
+        function validateForm() {
+            let email = document.getElementById("email").value;
+            let msg = document.getElementById("message");
+
+            if (email === "") {
+                msg.innerHTML = "Email field cannot be empty!";
+                msg.className = "error";
+                return false;
+            } else if (!email.includes("@") || !email.includes(".")) {
+                msg.innerHTML = "Please enter a valid email address!";
+                msg.className = "error";
+                return false;
+            }
+            msg.innerHTML = "Form submitted successfully!";
+            msg.className = "success";
+            return false; // prevent actual page reload for demo
+        }
+    </script>
+</body>
+</html>

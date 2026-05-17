@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+    <style>
+        body { font-family: Arial; text-align: center; background-color: #f0f0f0; padding: 30px; }
+        h2 { color: blue; }
+        button { background-color: blue; color: white; padding: 8px 20px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2 id="myText">Original Content</h2>
+    <button onclick="changeContent()">Change Content</button>
+    <script>
+        function changeContent() {
+            let element = document.getElementById("myText");
+            element.innerHTML = "Content Changed Dynamically using DOM!";
+            element.style.color = "green";
+            element.style.backgroundColor = "lightyellow";
+        }
+    </script>
+</body>
+</html>

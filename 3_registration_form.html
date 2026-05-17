@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f0f0; }
+        form { background-color: white; width: 300px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; }
+        h2 { color: blue; text-align: center; }
+        input[type="submit"] { background-color: blue; color: white; padding: 5px 15px; border: none; cursor: pointer; }
+        #output { background-color: white; width: 300px; margin: 0 auto; padding: 15px; border: 1px solid #ccc; display: none; }
+        #output h3 { color: green; }
+    </style>
+</head>
+<body>
+    <form id="regForm" onsubmit="return submitForm()">
+        <h2>Registration Form</h2>
+        Name: <input type="text" id="name" required><br><br>
+        Email: <input type="email" id="email" required><br><br>
+        Gender:
+        <input type="radio" name="gender" value="Male" id="male"> Male
+        <input type="radio" name="gender" value="Female" id="female"> Female<br><br>
+        Date of Birth: <input type="date" id="dob"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <div id="output">
+        <h3>Registration Successful!</h3>
+        <p id="outName"></p>
+        <p id="outEmail"></p>
+        <p id="outGender"></p>
+        <p id="outDob"></p>
+    </div>
+
+    <script>
+        function submitForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let dob = document.getElementById("dob").value;
+            let gender = document.querySelector('input[name="gender"]:checked');
+            let genderVal = gender ? gender.value : "Not selected";
+
+            document.getElementById("outName").innerHTML = "<b>Name:</b> " + name;
+            document.getElementById("outEmail").innerHTML = "<b>Email:</b> " + email;
+            document.getElementById("outGender").innerHTML = "<b>Gender:</b> " + genderVal;
+            document.getElementById("outDob").innerHTML = "<b>DOB:</b> " + dob;
+
+            document.getElementById("output").style.display = "block";
+            document.getElementById("regForm").style.display = "none";
+            return false;
+        }
+    </script>
+</body>
+</html>
